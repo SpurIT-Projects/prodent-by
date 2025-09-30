@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Адаптивные стили для всех устройств
+   ========================================================================== */
+
+/* Планшеты и небольшие ноутбуки */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+    
+    .appointment-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 70px;
+        --nav-height: auto;
+    }
+    
+    /* Header для мобильных */
+    .header-contact {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    /* Navigation для мобильных */
+    .navigation {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        height: 100vh;
+        background: var(--primary-color);
+        transition: left 0.3s ease;
+        z-index: 1001;
+        padding-top: var(--header-height);
+    }
+    
+    .navigation.active {
+        left: 0;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        padding: var(--spacing-md);
+        gap: 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+    }
+    
+    .nav-link {
+        padding: var(--spacing-md);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        justify-content: space-between;
+    }
+    
+    /* Dropdown для мобильных */
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        margin-top: 0;
+        display: none;
+    }
+    
+    .dropdown.active .dropdown-menu {
+        display: block;
+    }
+    
+    .dropdown-menu a {
+        color: white;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .dropdown-menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--secondary-color);
+    }
+    
+    /* Main content adjustment */
+    main {
+        margin-top: var(--header-height);
+    }
+    
+    /* Mobile overlay */
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Hero section для мобильных */
+    .hero {
+        min-height: 60vh;
+        text-align: center;
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.25rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Section titles */
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-xl);
+    }
+    
+    /* Advantages для мобильных */
+    .advantages {
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .advantage-card {
+        padding: var(--spacing-lg);
+    }
+    
+    /* Services для мобильных */
+    .services {
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .service-card {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .service-content {
+        padding: var(--spacing-lg);
+    }
+    
+    /* Quote section для мобильных */
+    .quote-section {
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .quote p {
+        font-size: 1.25rem;
+    }
+    
+    /* Appointment section для мобильных */
+    .appointment {
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .appointment-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .appointment-form {
+        padding: var(--spacing-lg);
+    }
+    
+    .contact-methods {
+        gap: var(--spacing-md);
+    }
+    
+    .contact-method {
+        gap: var(--spacing-sm);
+    }
+    
+    /* Footer для мобильных */
+    .footer {
+        padding: var(--spacing-xl) 0 var(--spacing-md);
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-contact p {
+        justify-content: center;
+    }
+}
+
+/* Очень маленькие мобильные устройства */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    /* Typography adjustments */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    /* Logo adjustments */
+    .logo-img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo-text {
+        font-size: 1.25rem;
+    }
+    
+    /* Button adjustments */
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        min-height: 44px;
+    }
+    
+    /* Card adjustments */
+    .advantage-card,
+    .service-content,
+    .appointment-form {
+        padding: var(--spacing-md);
+    }
+    
+    /* Form adjustments */
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px 12px;
+        font-size: 16px; /* Предотвращает зум на iOS */
+    }
+    
+    /* Navigation adjustments */
+    .navigation {
+        width: 90%;
+    }
+    
+    .nav-link {
+        font-size: 16px;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    /* Scroll to top button */
+    .scroll-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Landscape orientation для мобильных */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero {
+        min-height: 50vh;
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-description {
+        font-size: 0.9rem;
+    }
+}
+
+/* Высокие экраны */
+@media (min-height: 800px) {
+    .hero {
+        min-height: 80vh;
+    }
+}
+
+/* Очень широкие экраны */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .hero-title {
+        font-size: 5rem;
+    }
+    
+    .section-title {
+        font-size: 3rem;
+    }
+}
+
+/* Принтер стили */
+@media print {
+    .header,
+    .navigation,
+    .mobile-menu-btn,
+    .scroll-top,
+    .hero-buttons,
+    .btn {
+        display: none !important;
+    }
+    
+    main {
+        margin-top: 0;
+    }
+    
+    .hero {
+        min-height: auto;
+        padding: var(--spacing-md) 0;
+        background: white;
+        color: var(--text-dark);
+    }
+    
+    .quote-section {
+        background: white;
+        color: var(--text-dark);
+    }
+    
+    .footer {
+        background: white;
+        color: var(--text-dark);
+        border-top: 2px solid var(--border-color);
+    }
+    
+    a {
+        color: var(--text-dark) !important;
+        text-decoration: underline;
+    }
+}
+
+/* Анимации для устройств, поддерживающих их */
+@media (prefers-reduced-motion: no-preference) {
+    .advantage-card,
+    .service-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hero-title,
+    .hero-subtitle,
+    .hero-description {
+        animation: fadeInUp 0.8s ease-out;
+    }
+    
+    .advantage-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .service-card {
+        animation: fadeInUp 0.7s ease-out;
+    }
+}
+
+/* Отключение анимаций для пользователей с настройкой */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Keyframes для анимаций */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover эффекты только для устройств с мышью */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover,
+    .nav-link:hover,
+    .advantage-card:hover,
+    .service-card:hover,
+    .social-link:hover,
+    .scroll-top:hover {
+        /* Стили hover применяются только здесь */
+    }
+}
+
+/* Focus стили для доступности */
+.btn:focus,
+.nav-link:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Скрытие контента для скринридеров */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
